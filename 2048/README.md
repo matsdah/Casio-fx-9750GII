@@ -6,7 +6,7 @@ El clásico 2048 para la **Casio fx-9750GII**. Juntá fichas iguales para sumarl
 |---|---|---|
 | ![Partida en curso](screenshots/game.png) | ![Mensaje de victoria al llegar a 2048](screenshots/win.png) | ![Fin de la partida, sin movimientos](screenshots/over.png) |
 
-Las capturas están recreadas en la PC ejecutando el programa en una simulación. En la calculadora, la tipografía puede variar un poco. El juego todavía no se probó en una calculadora real.
+Las capturas están recreadas en la PC ejecutando el programa en una simulación. En la calculadora, la tipografía puede variar un poco.
 
 ## Controles
 

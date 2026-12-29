@@ -8,7 +8,7 @@ Siete fondos de pantalla completa para la **Casio fx-9750GII**.
 | ![Atardecer a rayas](screenshots/sunset.png) | ![Planeta con anillos](screenshots/planet.png) | ![Olas de estilo japonés](screenshots/waves.png) |
 | ![Cubos en 3D](screenshots/cubes.png) | | |
 
-Las capturas están hechas en la PC a partir de los archivos `PICT`. El programa todavía no se probó en una calculadora real.
+Las capturas están hechas en la PC a partir de los archivos `PICT`.
 
 ## Controles
 

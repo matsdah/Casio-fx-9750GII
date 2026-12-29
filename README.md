@@ -5,8 +5,8 @@ Programas en Casio BASIC para la calculadora **Casio fx-9750GII**, listos para p
 | | Programa | Descripción |
 |---|---|---|
 | [![Pantalla de inicio de Connect Four](CONNECT4/screenshots/title.png)](CONNECT4/) | [**Connect Four**](CONNECT4/) | Cuatro en línea para dos jugadores, en un tablero de 20 columnas y 7 filas |
-| [![Partida de 2048](2048/screenshots/game.png)](2048/) | [**2048**](2048/) | Juntá fichas iguales hasta llegar a 2048. Guarda tu récord. Todavía no se probó en una calculadora real |
-| [![Fondo de un planeta con anillos](BACKGRND/screenshots/planet.png)](BACKGRND/) | [**Backgrounds**](BACKGRND/) | Siete fondos de pantalla completa, uno con la mascota de Claude. Todavía no se probó en una calculadora real |
+| [![Partida de 2048](2048/screenshots/game.png)](2048/) | [**2048**](2048/) | Juntá fichas iguales hasta llegar a 2048. Guarda tu récord |
+| [![Fondo de un planeta con anillos](BACKGRND/screenshots/planet.png)](BACKGRND/) | [**Backgrounds**](BACKGRND/) | Siete fondos de pantalla completa, uno con la mascota de Claude |
 
 Las capturas están recreadas en la PC.
 
