@@ -1,6 +1,6 @@
-# Juegos para la Casio fx-9750GII
+# Programas para la Casio fx-9750GII
 
-Programas en Casio BASIC para la calculadora **Casio fx-9750GII**, listos para pasar por USB.
+Juegos y herramientas en Casio BASIC para la calculadora **Casio fx-9750GII**, listos para pasar por USB.
 
 | | Programa | Descripción |
 |---|---|---|
@@ -8,6 +8,7 @@ Programas en Casio BASIC para la calculadora **Casio fx-9750GII**, listos para p
 | [![Partida de 2048](2048/screenshots/game.png)](2048/) | [**2048**](2048/) | Juntá fichas iguales hasta llegar a 2048. Guarda tu récord |
 | [![Partida de Buscaminas](MINAS/screenshots/game.png)](MINAS/) | [**Buscaminas**](MINAS/) | Tablero de 9×9 con 10 minas. La primera casilla nunca tiene mina |
 | [![Partida de Mastermind](MASTMIND/screenshots/game.png)](MASTMIND/) | [**Mastermind**](MASTMIND/) | Adiviná el código de 4 cifras en 10 intentos |
+| [![Menú del programa de probabilidad](PROBA/screenshots/menu.png)](PROBA/) | [**Probabilidad y Estadística**](PROBA/) | Test de proporción, simetría y kurtosis, integral doble, cadenas de Markov y tiempos de Poisson |
 | [![Fondo de un planeta con anillos](BACKGRND/screenshots/planet.png)](BACKGRND/) | [**Backgrounds**](BACKGRND/) | Siete fondos de pantalla completa, uno con la mascota de Claude |
 
 Las capturas están recreadas en la PC.
@@ -22,6 +23,7 @@ Entrá a la carpeta del programa que quieras. Ahí están los archivos `.G1M`, l
 - [Instalar 2048](2048/README.md#instalación)
 - [Instalar Buscaminas](MINAS/README.md#instalación)
 - [Instalar Mastermind](MASTMIND/README.md#instalación)
+- [Instalar Probabilidad y Estadística](PROBA/README.md#instalación)
 - [Instalar Backgrounds](BACKGRND/README.md#instalación)
 
 Cada programa puede reemplazar imágenes, listas o variables guardadas en la calculadora. Fijate cuáles en su README antes de pasarlo.

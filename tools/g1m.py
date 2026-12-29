@@ -18,11 +18,16 @@ TOKENS = {
     "GridOff": b"\xf7\x7a", "ViewWindow ": b"\xeb", "RclPict ": b"\xf7\x94",
     "Text ": b"\xf7\xa5", "F-Line ": b"\xf7\xa7", "Getkey": b"\x7f\x8f",
     "PxlOff ": b"\xf7\xac", "RanInt#(": b"\x7f\x87", "Dim ": b"\x7f\x46", "List ": b"\x7f\x51",
+    "Mat ": b"\x7f\x40", "Y1": b"\x7f\xf0\x31", "Y2": b"\x7f\xf0\x32",
+    "Y3": b"\x7f\xf0\x33", "InvNormCD(": b"\xf9\x82", "NormCD(": b"\xf9\x81",
+    "Locate ": b"\xf7\x10", "ClrText": b"\xf7\x18", "Menu ": b"\xf7\x9e",
+    "Lbl ": b"\xe2", "Goto ": b"\xec", "Ans": b"\xc0", "Abs ": b"\x97",
+    "e^(": b"\xa5(", "√(": b"\x86(", "÷": b"\xb9",
     " And ": b"\x7f\xb0", " Or ": b"\x7f\xb1", "Not ": b"\x7f\xb3",
     "→": b"\x0e", "⇒": b"\x13", "≠": b"\x11", "≥": b"\x12", "≤": b"\x10",
     "+": b"\x89", "-": b"\x99", "×": b"\xa9", "\n": b"\x0d",
 }
-PLAIN = set("0123456789ABCDEFGHIJKLMNOPQRSTUVWXYZ=<>[](),.")
+PLAIN = set("0123456789ABCDEFGHIJKLMNOPQRSTUVWXYZ=<>[](),.{}?")
 IN_STRING = PLAIN | set(" !?:")
 
 

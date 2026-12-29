@@ -32,7 +32,7 @@ The images in `screenshots/` are PC recreations, not captures. Those of `BACKGRN
 python tools/g1m.py 2048/2048.txt
 ```
 
-This writes `2048/2048.G1M`; the file name is also the program name. The tokeniser knows only the commands listed in `TOKENS` and stops on any other, so a new command must be added there first. Its codes were checked against jeb5's `.txt`/`.G1M` pairs; do the same for new ones, since a wrong code only shows up on the calculator.
+This writes `2048/2048.G1M`; the file name is also the program name. The tokeniser knows only the commands listed in `TOKENS` and stops on any other, so a new command must be added there first. Its codes were checked against jeb5's `.txt`/`.G1M` pairs; do the same for new ones, since a wrong code only shows up on the calculator. The codes used only by `PROBA/` (`NormCD(`, `Locate`, `÷` and so on) come from three published token tables that agree: [Poupe](http://martin.poupe.org/casio/tokens/tokens.html), [BIDE](https://github.com/Zezombye/BIDE) and, for some of them, [Cahute](https://gitlab.com/cahuteproject/cahute).
 
 ## 2048
 
@@ -45,6 +45,16 @@ Minesweeper, 9x9 with 10 mines. The board is stored as 11x11 so that the border 
 ## MASTMIND
 
 Mastermind with 4 digits from 1 to 6 and 10 tries. `List 25` is the code, `List 26` the guess, and `List 24` counts the leftover digits to work out the `R` clue.
+
+## PROBA
+
+A `Menu` of five probability and statistics tools, one per `Lbl`; each ends in `Goto 9`, which waits for a key and returns to the menu. Keep `Goto` and `Lbl` outside loops and `If` blocks.
+
+- Results use `Locate` at column 6 with labels of at most 5 characters: a number can take 16 of the 21 columns, and a cut exponent would give a wrong reading.
+- `NormCD(` and `InvNormCD(` are called as statements and read back from `Ans`.
+- The double integral stores the user's functions in `Y1` to `Y3` and uses 5-point Gauss-Legendre with 1, 2 and 4 panels per axis.
+- `SIM` and `KURT` follow the formulas of the user's course (`S` with n-1, minus 3 for kurtosis); don't change them to another convention.
+- It doesn't touch `L`, which holds the 2048 record.
 
 ## BACKGRND
 
