@@ -1,0 +1,103 @@
+Do
+4→Dim List 25
+4→Dim List 26
+6→Dim List 24
+0→G
+0→B
+ClrGraph
+ViewWindow 1,127,1,1,63,1
+AxesOff
+GridOff
+F-Line 73,1,73,63
+Text 2,77,"CIFRAS 1 A 6"
+Text 11,77,"B:BIEN"
+Text 18,77,"R:OTRO LUGAR"
+Text 27,77,"DEL:BORRAR"
+Text 34,77,"EXE:PROBAR"
+Text 41,77,"EXIT:SALIR"
+For 1→I To 4
+RanInt#(1,6)→List 25[I]
+Next
+For 1→T To 10
+6×T-4→Y
+Text Y,2,T
+For 1→I To 4
+Text Y,8×I+6,"?"
+Next
+0→N
+Do
+While Getkey
+WhileEnd
+Do
+Getkey→K
+LpWhile K=0
+If K=47
+Then Text 57,77,"SALIR:EXE"
+While Getkey
+WhileEnd
+Do
+Getkey→A
+LpWhile A=0
+A=31⇒1→G
+Text 57,77,"          "
+IfEnd
+G⇒Break
+0→V
+K=72⇒1→V
+K=62⇒2→V
+K=52⇒3→V
+K=73⇒4→V
+K=63⇒5→V
+K=53⇒6→V
+If V>0 And N<4
+Then N+1→N
+V→List 26[N]
+Text Y,8×N+6,V
+IfEnd
+If K=44 And N>0
+Then Text Y,8×N+6,"?"
+N-1→N
+IfEnd
+LpWhile K≠31 Or N<4
+G⇒Break
+For 1→I To 6
+0→List 24[I]
+Next
+0→B
+For 1→I To 4
+List 25[I]→C
+List 26[I]→D
+If C=D
+Then B+1→B
+Else List 24[C]+1→List 24[C]
+List 24[D]-1→List 24[D]
+IfEnd
+Next
+4-B→R
+For 1→I To 6
+List 24[I]→V
+V>0⇒R-V→R
+Next
+Text Y,49,B
+Text Y,53,"B"
+Text Y,61,R
+Text Y,65,"R"
+B=4⇒Break
+Next
+If G=0
+Then If B=4
+Then Text 50,77,"GANASTE!"
+Else Text 50,77,"ERA"
+For 1→I To 4
+Text 50,8×I+85,List 25[I]
+Next
+IfEnd
+Text 57,77,"EXE:OTRA"
+While Getkey
+WhileEnd
+Do
+Getkey→K
+LpWhile K≠31 And K≠47
+IfEnd
+LpWhile K=31
+ClrGraph

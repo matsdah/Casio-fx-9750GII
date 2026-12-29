@@ -17,7 +17,7 @@ TOKENS = {
     "Break": b"\xf7\x0d", "ClrGraph": b"\xf7\x19", "AxesOff": b"\xf7\xd2",
     "GridOff": b"\xf7\x7a", "ViewWindow ": b"\xeb", "RclPict ": b"\xf7\x94",
     "Text ": b"\xf7\xa5", "F-Line ": b"\xf7\xa7", "Getkey": b"\x7f\x8f",
-    "RanInt#(": b"\x7f\x87", "Dim ": b"\x7f\x46", "List ": b"\x7f\x51",
+    "PxlOff ": b"\xf7\xac", "RanInt#(": b"\x7f\x87", "Dim ": b"\x7f\x46", "List ": b"\x7f\x51",
     " And ": b"\x7f\xb0", " Or ": b"\x7f\xb1", "Not ": b"\x7f\xb3",
     "→": b"\x0e", "⇒": b"\x13", "≠": b"\x11", "≥": b"\x12", "≤": b"\x10",
     "+": b"\x89", "-": b"\x99", "×": b"\xa9", "\n": b"\x0d",

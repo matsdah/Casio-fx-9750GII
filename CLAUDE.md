@@ -4,7 +4,7 @@ This file provides guidance to Claude Code (claude.ai/code) when working with co
 
 ## What this is
 
-Casio BASIC programs for a physical **Casio fx-9750GII**, stored as the binary `.G1M` files that get transferred to the calculator. There is no lint or test step; a program is checked by running it on the calculator. `2048/` and `BACKGRND/` are built from source with `tools/g1m.py`; `CONNECT4/` is not.
+Casio BASIC programs for a physical **Casio fx-9750GII**, stored as the binary `.G1M` files that get transferred to the calculator. There is no lint or test step; a program is checked by running it on the calculator. Everything except `CONNECT4/` is built from source with `tools/g1m.py`.
 
 Each game has its own folder holding every `.G1M` it needs. `CONNECT4/` is a two-player Connect Four from [jeb5's collection](https://github.com/jeb5/Casio-Calculator-FX9860-Apps), which has readable `.txt` sources next to its `.G1M` files.
 
@@ -37,6 +37,14 @@ This writes `2048/2048.G1M`; the file name is also the program name. The tokenis
 ## 2048
 
 `List 25` is the board (cell `4×(row-1)+column`, 0 when empty) and `List 26` is what is on screen, so only changed cells are redrawn. A move in any direction runs the same loop: position `P` of row `R` is cell `B+U×R+D×P`, and each arrow key only sets `B`, `U` and `D`. The record lives in the variable `L`, which no other program here uses, so that it survives between runs.
+
+## MINAS
+
+Minesweeper, 9x9 with 10 mines. The board is stored as 11x11 so that the border cells need no range checks: cell (`R`, `C`) is index `11×R+C+1`. `List 25` holds the number of neighbouring mines, plus 10 if the cell is a mine. `List 26` is 0 closed, 1 open (also the border) or 2 flagged. Mines are placed on the first `EXE`, never in or next to that cell. Empty zones open with a stack kept in `List 24` (rows) and `List 23` (columns).
+
+## MASTMIND
+
+Mastermind with 4 digits from 1 to 6 and 10 tries. `List 25` is the code, `List 26` the guess, and `List 24` counts the leftover digits to work out the `R` clue.
 
 ## BACKGRND
 

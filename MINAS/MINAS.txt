@@ -1,0 +1,158 @@
+Do
+121→Dim List 25
+121→Dim List 26
+81→Dim List 24
+81→Dim List 23
+0→G
+0→O
+0→F
+10→M
+5→R
+5→C
+ClrGraph
+ViewWindow 1,127,1,1,63,1
+AxesOff
+GridOff
+F-Line 76,1,76,63
+Text 2,78,"MINAS"
+Text 2,104,M
+Text 13,78,"EXE:ABRIR"
+Text 20,78,"F1:BANDERA"
+Text 27,78,"EXIT:SALIR"
+Text 43,78,"ESPERA"
+For 1→I To 121
+0→List 25[I]
+1→List 26[I]
+Next
+For 1→A To 9
+For 1→B To 9
+0→List 26[11×A+B+1]
+Text 7×A-6,8×B-5,"."
+Next
+Next
+Text 43,78,"          "
+While 1
+F-Line 8×C-7,70-7×R,8×C-7,66-7×R
+F-Line 8×C-1,70-7×R,8×C-1,66-7×R
+While Getkey
+WhileEnd
+Do
+Getkey→K
+LpWhile K=0
+If K=47
+Then Text 53,78,"SALIR:EXE"
+While Getkey
+WhileEnd
+Do
+Getkey→A
+LpWhile A=0
+A=31⇒1→G
+Text 53,78,"          "
+IfEnd
+G⇒Break
+If K=27 Or K=28 Or K=37 Or K=38
+Then For 7×R-6→I To 7×R-2
+PxlOff I,8×C-7
+PxlOff I,8×C-1
+Next
+K=38⇒C-1→C
+K=27⇒C+1→C
+K=28⇒R-1→R
+K=37⇒R+1→R
+C=0⇒9→C
+C=10⇒1→C
+R=0⇒9→R
+R=10⇒1→R
+IfEnd
+11×R+C+1→P
+If K=79
+Then List 26[P]→V
+If V=0 And M>0
+Then 2→List 26[P]
+M-1→M
+Text 7×R-6,8×C-5,"F"
+IfEnd
+If V=2
+Then 0→List 26[P]
+M+1→M
+Text 7×R-6,8×C-5,". "
+IfEnd
+Text 2,104,"    "
+Text 2,104,M
+IfEnd
+If K=31
+Then If List 26[P]=0
+Then If F=0
+Then Text 43,78,"ESPERA"
+For 1→I To 10
+Do
+RanInt#(1,9)→A
+RanInt#(1,9)→B
+11×A+B+1→Q
+LpWhile List 25[Q]≥9 Or (A≥R-1 And A≤R+1 And B≥C-1 And B≤C+1)
+List 25[Q]+9→List 25[Q]
+For Q-11→A To Q+11 Step 11
+List 25[A-1]+1→List 25[A-1]
+List 25[A]+1→List 25[A]
+List 25[A+1]+1→List 25[A+1]
+Next
+Next
+1→F
+Text 43,78,"          "
+IfEnd
+If List 25[P]≥9
+Then 1→G
+Else 1→N
+R→List 24[1]
+C→List 23[1]
+1→List 26[P]
+While N
+List 24[N]→A
+List 23[N]→B
+N-1→N
+O+1→O
+List 25[11×A+B+1]→V
+If V
+Then Text 7×A-6,8×B-5,V
+Else Text 7×A-6,8×B-5,"  "
+For A-1→E To A+1
+11×E+1→W
+For B-1→Q To B+1
+If List 26[W+Q]=0
+Then 1→List 26[W+Q]
+N+1→N
+E→List 24[N]
+Q→List 23[N]
+IfEnd
+Next
+Next
+IfEnd
+WhileEnd
+O=71⇒2→G
+IfEnd
+IfEnd
+IfEnd
+If G
+Then If G=2
+Then Text 43,78,"GANASTE!"
+Else For 1→A To 9
+For 1→B To 9
+11×A+B+1→Q
+If List 25[Q]≥9 And List 26[Q]=0
+Then Text 7×A-6,8×B-5,"X"
+IfEnd
+Next
+Next
+Text 43,78,"PERDISTE"
+IfEnd
+Text 53,78,"EXE:OTRA"
+While Getkey
+WhileEnd
+Do
+Getkey→K
+LpWhile K≠31 And K≠47
+Break
+IfEnd
+WhileEnd
+LpWhile K=31
+ClrGraph
