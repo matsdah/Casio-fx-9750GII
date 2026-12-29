@@ -4,7 +4,7 @@ This file provides guidance to Claude Code (claude.ai/code) when working with co
 
 ## What this is
 
-Casio BASIC programs for a physical **Casio fx-9750GII**, stored as the binary `.G1M` files that get transferred to the calculator. There is no lint or test step; a program is checked by running it on the calculator. Only `BACKGRND/` is built from source.
+Casio BASIC programs for a physical **Casio fx-9750GII**, stored as the binary `.G1M` files that get transferred to the calculator. There is no lint or test step; a program is checked by running it on the calculator. `2048/` and `BACKGRND/` are built from source with `tools/g1m.py`; `CONNECT4/` is not.
 
 Each game has its own folder holding every `.G1M` it needs. `CONNECT4/` is a two-player Connect Four from [jeb5's collection](https://github.com/jeb5/Casio-Calculator-FX9860-Apps), which has readable `.txt` sources next to its `.G1M` files.
 
@@ -18,13 +18,25 @@ Each program folder has a `README.md` in Spanish with controls, screenshots and 
 git show 7aef2ce:docs/windows-11-driver.md
 ```
 
-The images in `screenshots/` are PC recreations, not captures. Those of `BACKGRND` come straight from its `PICT` files, so redo them if `build.py` changes a background.
+The images in `screenshots/` are PC recreations, not captures. Those of `BACKGRND/` come straight from its `PICT` files, so redo them if `build.py` changes a background.
 
 ## CONNECT4 dependencies
 
 - `CONNECT4.G1M` recalls Picture 7 and Picture 8, so `PICT7.G1M` and `PICT8.G1M` must be transferred with it and must keep those slot numbers.
 - It overwrites `List 1`, `List 9` (round number and scores) and `Mat A` (the board).
 - The program is locked on the calculator with the password `LOCK`.
+
+## Building from source
+
+```sh
+python tools/g1m.py 2048/2048.txt
+```
+
+This writes `2048/2048.G1M`; the file name is also the program name. The tokeniser knows only the commands listed in `TOKENS` and stops on any other, so a new command must be added there first. Its codes were checked against jeb5's `.txt`/`.G1M` pairs; do the same for new ones, since a wrong code only shows up on the calculator.
+
+## 2048
+
+`List 25` is the board (cell `4×(row-1)+column`, 0 when empty) and `List 26` is what is on screen, so only changed cells are redrawn. A move in any direction runs the same loop: position `P` of row `R` is cell `B+U×R+D×P`, and each arrow key only sets `B`, `U` and `D`. The record lives in the variable `L`, which no other program here uses, so that it survives between runs.
 
 ## BACKGRND
 
@@ -34,7 +46,7 @@ A viewer for six full-screen backgrounds: left/right arrows change the picture, 
 python BACKGRND/build.py
 ```
 
-This regenerates all seven `.G1M` files from `BACKGRND.txt` (the program) and the drawing functions in `build.py`; don't edit the `.G1M` files by hand. The tokeniser knows only the commands listed in `TOKENS`, so a new command must be added there first. `RclPict` is given literal numbers, one line per picture, so adding a background also means adding its line to `BACKGRND.txt` and raising the wrap-around limit.
+This regenerates all seven `.G1M` files from `BACKGRND.txt` (the program) and the drawing functions in `build.py`; don't edit the `.G1M` files by hand. `RclPict` is given literal numbers, one line per picture, so adding a background also means adding its line to `BACKGRND.txt` and raising the wrap-around limit.
 
 ## `.G1M` format
 

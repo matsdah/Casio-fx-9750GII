@@ -4,70 +4,14 @@ Usage: python BACKGRND/build.py
 """
 import math
 import random
+import sys
 from pathlib import Path
 
 HERE = Path(__file__).parent
-W, H = 128, 64
+sys.path.insert(0, str(HERE.parent / "tools"))
+from g1m import H, W, build_program, picture  # noqa: E402
+
 FIRST_SLOT = 11
-
-# ---------------------------------------------------------------- .G1M files
-
-TOKENS = {
-    "WhileEnd": b"\xf7\x09", "LpWhile ": b"\xf7\x0b", "While ": b"\xf7\x08",
-    "Do": b"\xf7\x0a", "Break": b"\xf7\x0d", "ClrGraph": b"\xf7\x19",
-    "AxesOff": b"\xf7\xd2", "GridOff": b"\xf7\x7a", "RclPict ": b"\xf7\x94",
-    "Getkey": b"\x7f\x8f", " And ": b"\x7f\xb0",
-    "→": b"\x0e", "⇒": b"\x13", "≠": b"\x11", "+": b"\x89", "-": b"\x99",
-    "=": b"=", ">": b">", "<": b"<", "\n": b"\x0d",
-}
-
-
-def tokenise(source):
-    out, i = bytearray(), 0
-    while i < len(source):
-        for text, code in TOKENS.items():
-            if source.startswith(text, i):
-                out += code
-                i += len(text)
-                break
-        else:
-            c = source[i]
-            if not (c.isascii() and (c.isdigit() or c.isupper())):
-                raise ValueError(f"no token for {source[i:i + 12]!r}")
-            out += c.encode()
-            i += 1
-    return bytes(out)
-
-
-def g1m(group, folder, name, kind, data):
-    """Wrap one item in a .G1M file (see CLAUDE.md for the header fields)."""
-    data += bytes(-len(data) % 4)
-    item = (group.encode().ljust(16, b"\0") + (1).to_bytes(4, "big")
-            + folder.encode().ljust(8, b"\0") + name.encode().ljust(8, b"\0")
-            + bytes([kind]) + len(data).to_bytes(4, "big") + bytes(3) + data)
-    size = 0x20 + len(item)
-    head = bytearray(b"USBPower1\x00\x10\x00\x10\x00".ljust(32, b"\0"))
-    head[0x0E] = (size + 0x41) & 0xFF
-    head[0x0F] = 0x01
-    head[0x10:0x14] = size.to_bytes(4, "big")
-    head[0x14] = (size + 0xB8) & 0xFF
-    head[0x15:0x1E] = b"\xff" * 9
-    head[0x1F] = 0x01
-    return bytes(b ^ 0xFF for b in head) + item
-
-
-def program(name, source):
-    # 8 bytes of password (none) and 2 reserved bytes come before the code.
-    return g1m("PROGRAM", "system", name, 1, bytes(10) + tokenise(source) + b"\0")
-
-
-def picture(slot, pixels):
-    rows = b"".join(
-        sum(1 << (W - 1 - x) for x in range(W) if row[x]).to_bytes(W // 8, "big")
-        for row in pixels)
-    # The second 1024 bytes are a second screen, left blank.
-    return g1m(f"PICTURE {slot}", "main", f"PICT{slot}", 7, rows + bytes(1024))
-
 
 # ---------------------------------------------------------------- backgrounds
 
@@ -220,8 +164,7 @@ BACKGROUNDS = [mountains, city, sunset, planet, waves, cubes]
 
 
 def main():
-    source = (HERE / "BACKGRND.txt").read_text(encoding="utf-8").rstrip("\n")
-    (HERE / "BACKGRND.G1M").write_bytes(program("BACKGRND", source))
+    build_program(HERE / "BACKGRND.txt")
     for slot, draw in enumerate(BACKGROUNDS, FIRST_SLOT):
         (HERE / f"PICT{slot}.G1M").write_bytes(picture(slot, draw()))
 
