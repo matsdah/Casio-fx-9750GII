@@ -12,13 +12,13 @@ Each game has its own folder holding every `.G1M` it needs. `CONNECT4/` is a two
 
 Transfers go through Casio's FA-124 (Windows) over USB: import the `.G1M` files into a memory image, then drag them to the calculator window. Windows 11 may block its USB driver, `CESG64.sys`.
 
-The install steps, the driver workaround and the game controls were removed from the working tree but remain in history:
+Each program folder has a `README.md` in Spanish with controls, screenshots and the full install steps. The install section is repeated in each one, so change them together. The Windows 11 driver workaround was removed from the working tree but the READMEs link to it in history:
 
 ```sh
-git show 7aef2ce:README.md
-git show 7aef2ce:docs/install.md
 git show 7aef2ce:docs/windows-11-driver.md
 ```
+
+The images in `screenshots/` are PC recreations, not captures. Those of `BACKGRND` come straight from its `PICT` files, so redo them if `build.py` changes a background.
 
 ## CONNECT4 dependencies
 
