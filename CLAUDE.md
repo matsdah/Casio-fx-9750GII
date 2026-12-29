@@ -1,0 +1,47 @@
+# CLAUDE.md
+
+This file provides guidance to Claude Code (claude.ai/code) when working with code in this repository.
+
+## What this is
+
+Casio BASIC programs for a physical **Casio fx-9750GII**, stored as the binary `.G1M` files that get transferred to the calculator. There is no build, lint or test step; a program is checked by running it on the calculator.
+
+Each game has its own folder holding every `.G1M` it needs. `CONNECT4/` is a two-player Connect Four from [jeb5's collection](https://github.com/jeb5/Casio-Calculator-FX9860-Apps), which has readable `.txt` sources next to its `.G1M` files.
+
+## Getting programs onto the calculator
+
+Transfers go through Casio's FA-124 (Windows) over USB: import the `.G1M` files into a memory image, then drag them to the calculator window. Windows 11 may block its USB driver, `CESG64.sys`.
+
+The install steps, the driver workaround and the game controls were removed from the working tree but remain in history:
+
+```sh
+git show 7aef2ce:README.md
+git show 7aef2ce:docs/install.md
+git show 7aef2ce:docs/windows-11-driver.md
+```
+
+## CONNECT4 dependencies
+
+- `CONNECT4.G1M` recalls Picture 7 and Picture 8, so `PICT7.G1M` and `PICT8.G1M` must be transferred with it and must keep those slot numbers.
+- It overwrites `List 1`, `List 9` (round number and scores) and `Mat A` (the board).
+- The program is locked on the calculator with the password `LOCK`.
+
+## `.G1M` format
+
+The files are tokenised, not text: commands are one- or two-byte tokens (such as `F7 xx` or `7F xx`), and `0D` ends a line. Inspect them with `xxd`. Git shows them only as binary, so describe changes in the commit message.
+
+A patch that changes the length must also update these fields (all multi-byte values are big-endian):
+
+| Offset | Content |
+|---|---|
+| `0x00`-`0x1F` | File header, stored with every bit inverted |
+| `0x0E` | Low byte of file size + `0x41` (inverted) |
+| `0x10`-`0x13` | File size (inverted) |
+| `0x14` | Low byte of file size + `0xB8` (inverted) |
+| `0x3C` | Item name, 8 bytes |
+| `0x45`-`0x48` | Item length, counted from `0x4C` to the end of the file |
+| `0x4C` | Program files only: password, 8 bytes |
+
+## Large files
+
+GitHub rejects any push whose commits contain a file over 100 MB, even if a later commit deletes it. Do not commit the FA-124 installer (`FA124.zip`, 184 MB); link to Casio's download page instead.
