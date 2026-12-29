@@ -49,9 +49,15 @@ Necesitás una PC con Windows y un cable USB que transmita datos (algunos solo c
 
 ### Si no conecta
 
-- Fijate que la calculadora siga diciendo "Receiving...".
+- Fijate que la calculadora siga diciendo "Receiving...". Ese mensaje puede aparecer aunque el cable no haga contacto, así que empujá la ficha hasta el fondo. Windows tiene que hacer el sonido de dispositivo conectado una sola vez. Si se repite, la conexión se está cortando.
 - En **LINK**, apretá `F4` (CABL) y elegí **USB**, no 3PIN.
 - Probá con otro cable u otro puerto.
+- Si FA-124 se traba al conectar, reiniciá la conexión en este orden:
+  1. Cerrá FA-124 desde el Administrador de tareas.
+  2. Desenchufá la calculadora, apagala y volvé a prenderla.
+  3. Abrí FA-124 y revisá **Tool > Model Type**.
+  4. Enchufá la calculadora y esperá a que diga "Receiving...".
+  5. Hacé clic en **Connect** una sola vez y esperá hasta un minuto.
 - En Windows 11 puede aparecer un aviso de que se bloqueó `CESG64.sys`, el controlador USB de Casio. Lo más seguro es usar una PC con Windows 10. Hay otra opción en [esta guía (en inglés)](https://github.com/matsdah/Casio-fx-9750GII/blob/7aef2ce/docs/windows-11-driver.md).
 
 ## Modificar los fondos
