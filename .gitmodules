@@ -1,0 +1,3 @@
+[submodule "games"]
+	path = games
+	url = https://github.com/jeb5/Casio-Calculator-FX9860-Apps.git
