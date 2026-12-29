@@ -4,7 +4,7 @@ This file provides guidance to Claude Code (claude.ai/code) when working with co
 
 ## What this is
 
-Casio BASIC programs for a physical **Casio fx-9750GII**, stored as the binary `.G1M` files that get transferred to the calculator. There is no build, lint or test step; a program is checked by running it on the calculator.
+Casio BASIC programs for a physical **Casio fx-9750GII**, stored as the binary `.G1M` files that get transferred to the calculator. There is no lint or test step; a program is checked by running it on the calculator. Only `BACKGRND/` is built from source.
 
 Each game has its own folder holding every `.G1M` it needs. `CONNECT4/` is a two-player Connect Four from [jeb5's collection](https://github.com/jeb5/Casio-Calculator-FX9860-Apps), which has readable `.txt` sources next to its `.G1M` files.
 
@@ -26,6 +26,16 @@ git show 7aef2ce:docs/windows-11-driver.md
 - It overwrites `List 1`, `List 9` (round number and scores) and `Mat A` (the board).
 - The program is locked on the calculator with the password `LOCK`.
 
+## BACKGRND
+
+A viewer for six full-screen backgrounds: left/right arrows change the picture, `EXIT` quits. It uses pictures 11 to 16 (`PICT11.G1M` to `PICT16.G1M`) and the variables `B` and `K`.
+
+```sh
+python BACKGRND/build.py
+```
+
+This regenerates all seven `.G1M` files from `BACKGRND.txt` (the program) and the drawing functions in `build.py`; don't edit the `.G1M` files by hand. The tokeniser knows only the commands listed in `TOKENS`, so a new command must be added there first. `RclPict` is given literal numbers, one line per picture, so adding a background also means adding its line to `BACKGRND.txt` and raising the wrap-around limit.
+
 ## `.G1M` format
 
 The files are tokenised, not text: commands are one- or two-byte tokens (such as `F7 xx` or `7F xx`), and `0D` ends a line. Inspect them with `xxd`. Git shows them only as binary, so describe changes in the commit message.
@@ -40,7 +50,7 @@ A patch that changes the length must also update these fields (all multi-byte va
 | `0x14` | Low byte of file size + `0xB8` (inverted) |
 | `0x3C` | Item name, 8 bytes |
 | `0x45`-`0x48` | Item length, counted from `0x4C` to the end of the file |
-| `0x4C` | Program files only: password, 8 bytes |
+| `0x4C` | Programs: password (8 bytes), 2 zero bytes, then the code. Pictures: 128x64 pixels, 1 bit each, row by row, then 1024 blank bytes |
 
 ## Large files
 
