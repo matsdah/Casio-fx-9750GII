@@ -1,11 +1,12 @@
 # Backgrounds
 
-Seis fondos de pantalla completa para la **Casio fx-9750GII**.
+Siete fondos de pantalla completa para la **Casio fx-9750GII**.
 
 | | | |
 |---|---|---|
-| ![Montañas nevadas de noche](screenshots/mountains.png) | ![Ciudad con ventanas iluminadas](screenshots/city.png) | ![Atardecer a rayas](screenshots/sunset.png) |
-| ![Planeta con anillos](screenshots/planet.png) | ![Olas de estilo japonés](screenshots/waves.png) | ![Cubos en 3D](screenshots/cubes.png) |
+| ![Clawd, la mascota de Claude](screenshots/clawd.png) | ![Montañas nevadas de noche](screenshots/mountains.png) | ![Ciudad con ventanas iluminadas](screenshots/city.png) |
+| ![Atardecer a rayas](screenshots/sunset.png) | ![Planeta con anillos](screenshots/planet.png) | ![Olas de estilo japonés](screenshots/waves.png) |
+| ![Cubos en 3D](screenshots/cubes.png) | | |
 
 Las capturas están hechas en la PC a partir de los archivos `PICT`. El programa todavía no se probó en una calculadora real.
 
@@ -18,9 +19,9 @@ Las capturas están hechas en la PC a partir de los archivos `PICT`. El programa
 
 ## Archivos
 
-Hay que pasar los siete: [`BACKGRND.G1M`](BACKGRND.G1M), que es el programa, y las imágenes de `PICT11.G1M` a `PICT16.G1M`. Ocupan unos 13 KB.
+Hay que pasar los ocho: [`BACKGRND.G1M`](BACKGRND.G1M), que es el programa, y las imágenes de `PICT10.G1M` a `PICT16.G1M`. Ocupan unos 15 KB.
 
-**Antes de instalarlo:** se reemplaza lo que tengas guardado en las imágenes 11 a 16. Al usarlo, también cambian las variables `B` y `K`.
+**Antes de instalarlo:** se reemplaza lo que tengas guardado en las imágenes 10 a 16. Al usarlo, también cambian las variables `B` y `K`.
 
 ## Instalación
 
@@ -67,3 +68,7 @@ El programa está en [`BACKGRND.txt`](BACKGRND.txt) y los dibujos en [`build.py`
 ```sh
 python BACKGRND/build.py
 ```
+
+## Créditos
+
+Clawd es la mascota de Claude Code, de [Anthropic](https://www.anthropic.com).

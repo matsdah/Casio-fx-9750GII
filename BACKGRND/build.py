@@ -1,4 +1,4 @@
-"""Build BACKGRND.G1M and PICT11-PICT16.G1M. Standard library only.
+"""Build BACKGRND.G1M and PICT10-PICT16.G1M. Standard library only.
 
 Usage: python BACKGRND/build.py
 """
@@ -11,7 +11,7 @@ HERE = Path(__file__).parent
 sys.path.insert(0, str(HERE.parent / "tools"))
 from g1m import H, W, build_program, picture  # noqa: E402
 
-FIRST_SLOT = 11
+FIRST_SLOT = 10
 
 # ---------------------------------------------------------------- backgrounds
 
@@ -31,6 +31,39 @@ def stars(seed, count, bottom):
 
 def ridge(x, base, waves):
     return base + sum(a * math.sin(x / p + s) for a, p, s in waves)
+
+
+# Clawd, the Claude Code mascot, from its terminal version. Each character is
+# one block, twice as tall as it is wide.
+CLAWD = [
+    "..############..",
+    "..##.######.##..",
+    "################",
+    "..############..",
+    "...#.#....#.#...",
+]
+
+
+def clawd():
+    left, top, w, h = 32, 13, 4, 8
+    ground = top + len(CLAWD) * h
+    sparkles = [(14, 14, 5), (112, 11, 6), (20, 36, 3), (107, 35, 3), (64, 5, 2)]
+
+    def shade(x, y):
+        col, row = (x - left) // w, (y - top) // h
+        if 0 <= row < len(CLAWD) and 0 <= col < len(CLAWD[0]):
+            if CLAWD[row][col] == "#":
+                return 1
+        if y == ground:
+            return 1
+        if y > ground:
+            return .5 if abs(x - 63.5) < 34 - (y - ground) * 2 else .12
+        for sx, sy, size in sparkles:
+            dx, dy = abs(x - sx), abs(y - sy)
+            if dx + dy <= size and (dx * dy == 0 or dx + dy <= size // 2):
+                return 1
+        return 0
+    return render(shade)
 
 
 def mountains():
@@ -160,7 +193,7 @@ def cubes():
     return render(shade)
 
 
-BACKGROUNDS = [mountains, city, sunset, planet, waves, cubes]
+BACKGROUNDS = [clawd, mountains, city, sunset, planet, waves, cubes]
 
 
 def main():

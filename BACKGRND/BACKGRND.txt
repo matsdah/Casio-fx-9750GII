@@ -3,12 +3,13 @@ AxesOff
 GridOff
 While 1
 ClrGraph
-B=1⇒RclPict 11
-B=2⇒RclPict 12
-B=3⇒RclPict 13
-B=4⇒RclPict 14
-B=5⇒RclPict 15
-B=6⇒RclPict 16
+B=1⇒RclPict 10
+B=2⇒RclPict 11
+B=3⇒RclPict 12
+B=4⇒RclPict 13
+B=5⇒RclPict 14
+B=6⇒RclPict 15
+B=7⇒RclPict 16
 While Getkey
 WhileEnd
 Do
@@ -17,7 +18,7 @@ LpWhile K≠27 And K≠38 And K≠47
 K=47⇒Break
 K=27⇒B+1→B
 K=38⇒B-1→B
-B>6⇒1→B
-B<1⇒6→B
+B>7⇒1→B
+B<1⇒7→B
 WhileEnd
 ClrGraph

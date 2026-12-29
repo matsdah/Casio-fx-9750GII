@@ -40,13 +40,13 @@ This writes `2048/2048.G1M`; the file name is also the program name. The tokenis
 
 ## BACKGRND
 
-A viewer for six full-screen backgrounds: left/right arrows change the picture, `EXIT` quits. It uses pictures 11 to 16 (`PICT11.G1M` to `PICT16.G1M`) and the variables `B` and `K`.
+A viewer for seven full-screen backgrounds: left/right arrows change the picture, `EXIT` quits. It uses pictures 10 to 16 (`PICT10.G1M` to `PICT16.G1M`); 17 to 20 belong to jeb5's Fake Reset. It also uses the variables `B` and `K`.
 
 ```sh
 python BACKGRND/build.py
 ```
 
-This regenerates all seven `.G1M` files from `BACKGRND.txt` (the program) and the drawing functions in `build.py`; don't edit the `.G1M` files by hand. `RclPict` is given literal numbers, one line per picture, so adding a background also means adding its line to `BACKGRND.txt` and raising the wrap-around limit.
+This regenerates all eight `.G1M` files from `BACKGRND.txt` (the program) and the drawing functions in `build.py`; don't edit the `.G1M` files by hand. `RclPict` is given literal numbers, one line per picture, so adding a background also means adding its line to `BACKGRND.txt` and raising the wrap-around limit.
 
 ## `.G1M` format
 
